@@ -6,7 +6,7 @@ order: 4
 
 # Release process
 
-The `main` branch of the app has a changelog and a workflow that publishes the Docker image, but no version tags yet. This page explains the release notes and the changelog. It also has the facts that the code gives about versions, and the questions for the maintainer.
+The app has a changelog, and a workflow that publishes the Docker image when a version tag arrives. The newest version is `0.1.0`. This page explains the release notes and the changelog. It also has the facts that the code gives about versions, and the questions for the maintainer.
 
 ## Release notes
 
@@ -43,7 +43,7 @@ A pull request without a change for users has no `## Release note` section.
 
 ## Versions and images: what the code gives
 
-- The project uses Semantic Versioning. `CHANGELOG.md` follows Keep a Changelog. The first version, `0.1.0`, is in the changelog, but it has no release date yet.
+- The project uses Semantic Versioning. `CHANGELOG.md` follows Keep a Changelog. The first version is `0.1.0`, of 2026-11-25.
 - If a pull request changes the behavior for users, it adds one line under `[Unreleased]` in `CHANGELOG.md`. The sections are `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security`.
 - `CHANGELOG.md` lists the changes of each version of the code. The release notes page of the docs lists the changes that users can see, by date. A change for users goes in `CHANGELOG.md` and in the `## Release note` section of the pull request.
 - A push of a tag that starts with `v`, for example `v1.2.3`, starts `.github/workflows/docker-publish.yml`. A push to a branch or a pull request does not publish an image.
