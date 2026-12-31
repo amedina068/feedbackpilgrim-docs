@@ -21,7 +21,7 @@ All four SDKs are version 0.1.0. The changelog of each SDK says "Unreleased".
 | Language | Install command |
 |---|---|
 | JavaScript and TypeScript | `npm install github:amedina068/feedbackpilgrim-js` |
-| PHP | Add the VCS repository to `composer.json`, then run `composer require feedbackpilgrim/feedbackpilgrim-php:dev-main` |
+| PHP | Add the VCS repository to `composer.json`, then run `composer require feedbackpilgrim/feedbackpilgrim-php` |
 | Python | `pip install "git+https://github.com/amedina068/feedbackpilgrim-python.git"` |
 | Ruby | `gem "feedbackpilgrim", github: "amedina068/feedbackpilgrim-ruby"` in your `Gemfile` |
 
@@ -391,10 +391,10 @@ The Composer package name is `feedbackpilgrim/feedbackpilgrim-php`. The reposito
 2. Require the package and Guzzle:
 
    ```bash
-   composer require feedbackpilgrim/feedbackpilgrim-php:dev-main guzzlehttp/guzzle
+   composer require feedbackpilgrim/feedbackpilgrim-php guzzlehttp/guzzle
    ```
 
-The repository has no version tag yet, so the `:dev-main` constraint is necessary. Without it, Composer stops with this error: `Could not find a version of package feedbackpilgrim/feedbackpilgrim-php matching your minimum-stability (stable)`.
+Composer gets the newest release tag.
 
 If GitHub limits the API requests of Composer, add a token: `composer config --global github-oauth.github.com <your-github-token>`.
 
