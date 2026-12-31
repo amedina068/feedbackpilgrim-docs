@@ -22,6 +22,7 @@ Click **Deactivate** on the row of the user. A deactivated user keeps all their 
 - An open web session ends at the next request. A "Remember me" cookie stops working.
 - The API tokens of the user stop working. This includes the MCP server.
 - The sign-in link of the admin contact of the user returns 404 on the public site.
+- The sign-in links that the user made for customers stop working. A session that the user opened with **View site as contact** ends.
 
 A project keeps its public site, its iframes and its widget while one of its users is active. When every user of a project is deactivated, these stop too, and the widget gets 401.
 

@@ -217,6 +217,8 @@ The custom attributes must obey these limits, or the request returns `422` with 
 
 For an existing contact, the app merges the new custom attributes with the old ones.
 
+If the contact belongs to another user of the project, the app keeps its name, its email and its avatar.
+
 | Status | Meaning |
 |---|---|
 | `201` | The app created a contact. |
@@ -278,6 +280,8 @@ PATCH /contacts/{id}
 | `mrr` | number | |
 | `ltv` | number | |
 | `tags` | integer array | Tag IDs of the project. The list replaces all the tags. |
+
+If the contact belongs to another user of the project, a new name, email or avatar returns `422`.
 
 This endpoint does not change the custom attributes. To change them, use `POST /contacts` with the email of the contact.
 

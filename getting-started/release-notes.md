@@ -12,6 +12,26 @@ This page is about the Feedback Pilgrim app itself. To publish the release notes
 
 A version heading marks the day of a release. The changes in the dated entries below a version heading are part of that version. For developers, `CHANGELOG.md` in the [app repository](https://github.com/amedina068/feedbackpilgrim/blob/main/CHANGELOG.md) lists the changes to the code for each version.
 
+## December 31, 2026: version 0.2.0
+
+The [GitHub release](https://github.com/amedina068/feedbackpilgrim/releases/tag/v0.2.0) lists all the changes. The Docker image is `ghcr.io/amedina068/feedbackpilgrim:0.2.0`. Before you update, make a backup and read [Upgrading](upgrading.md).
+
+- This version has security corrections. Update as soon as possible, and do the steps of the [GitHub release](https://github.com/amedina068/feedbackpilgrim/releases/tag/v0.2.0).
+- A password reset revokes all the API tokens of the user. Create a new token for each integration after a reset. A new password also ends the other sessions of the user.
+- A new email address on the **Profile** page needs the current password.
+- A user of a project can act only as themselves or as a customer on the public site. The links and the sessions of a deactivated user end.
+- A contact with no name shows as "Anonymous" on the public site.
+- The kanban board shows its columns and posts, saves the order of the posts, and hides archived posts. The board says who gets an email when a post moves.
+- The menu of a post changes the status and archives the post. A status change sends an email to the author and to the voters.
+- **Show completed** on the public posts page works.
+- The page links of the API keep the filters and the page size.
+- The status badge on the public site shows the name of the stage of each post, for example "Planned".
+- The dashboard has a **Log out** button.
+- The dashboard and the public site are easier to read, and work better with a keyboard, a screen reader and a phone.
+- The app deletes failed queue jobs after 30 days. If you want to inspect or retry older failed jobs, do so before you upgrade.
+- The installer can install Docker for you on Linux.
+- `fp:status` shows the version of the Docker image.
+
 ## November 26, 2026
 
 - A post from the public site or the widget went to a private board when that board came first in the list. The post then did not show on the public site. Now a post without a board goes to the first public board. If no board is public, the post goes to the first board, and the contact sees the list of posts.
