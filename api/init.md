@@ -46,7 +46,9 @@ The endpoint does not check an identity hash. The API token proves that the requ
 
 `200` with an empty JSON array (`[]`), if the request had no contact email.
 
-The link signs in the contact on the public site of the project. It stays valid for 24 hours. Make a new link for each page view. Do not store it.
+If the email belongs to another user of the project, `auth_url` is the address of the public board, with no sign-in. The app does not change the name, the email or the avatar of this contact.
+
+The link signs in the contact on the public site of the project. It stays valid for 24 hours, or until the owner deactivates or removes the user of the API token. Make a new link for each page view. Do not store it.
 
 Each call also counts a session for the contact, one a day at most.
 

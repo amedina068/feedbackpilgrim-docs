@@ -89,6 +89,8 @@ On the edit page, a user can change the name, the email, the notes, the MRR, the
 
 **View site as contact** opens the public site and signs you in as this contact. Use it to see what the contact sees. While you are signed in as the contact, your posts, votes and comments come from the contact.
 
+The button does not show for the contact of another user of the project. The session as the contact ends when the owner deactivates or removes your user.
+
 ## Contacts in the API
 
 The REST API and the MCP server can list, get, create and update contacts. They cannot delete a contact. Read [Contacts](../api/contacts.md) in the API section.

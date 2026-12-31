@@ -649,6 +649,26 @@ This page is about the Feedback Pilgrim app itself. To publish the release notes
 
 A version heading marks the day of a release. The changes in the dated entries below a version heading are part of that version. For developers, `CHANGELOG.md` in the [app repository](https://github.com/amedina068/feedbackpilgrim/blob/main/CHANGELOG.md) lists the changes to the code for each version.
 
+## December 31, 2026: version 0.2.0
+
+The [GitHub release](https://github.com/amedina068/feedbackpilgrim/releases/tag/v0.2.0) lists all the changes. The Docker image is `ghcr.io/amedina068/feedbackpilgrim:0.2.0`. Before you update, make a backup and read [Upgrading](upgrading.md).
+
+- This version has security corrections. Update as soon as possible, and do the steps of the [GitHub release](https://github.com/amedina068/feedbackpilgrim/releases/tag/v0.2.0).
+- A password reset revokes all the API tokens of the user. Create a new token for each integration after a reset. A new password also ends the other sessions of the user.
+- A new email address on the **Profile** page needs the current password.
+- A user of a project can act only as themselves or as a customer on the public site. The links and the sessions of a deactivated user end.
+- A contact with no name shows as "Anonymous" on the public site.
+- The kanban board shows its columns and posts, saves the order of the posts, and hides archived posts. The board says who gets an email when a post moves.
+- The menu of a post changes the status and archives the post. A status change sends an email to the author and to the voters.
+- **Show completed** on the public posts page works.
+- The page links of the API keep the filters and the page size.
+- The status badge on the public site shows the name of the stage of each post, for example "Planned".
+- The dashboard has a **Log out** button.
+- The dashboard and the public site are easier to read, and work better with a keyboard, a screen reader and a phone.
+- The app deletes failed queue jobs after 30 days. If you want to inspect or retry older failed jobs, do so before you upgrade.
+- The installer can install Docker for you on Linux.
+- `fp:status` shows the version of the Docker image.
+
 ## November 26, 2026
 
 - A post from the public site or the widget went to a private board when that board came first in the list. The post then did not show on the public site. Now a post without a board goes to the first public board. If no board is public, the post goes to the first board, and the contact sees the list of posts.
@@ -1259,6 +1279,8 @@ On the edit page, a user can change the name, the email, the notes, the MRR, the
 ### View the site as a contact
 
 **View site as contact** opens the public site and signs you in as this contact. Use it to see what the contact sees. While you are signed in as the contact, your posts, votes and comments come from the contact.
+
+The button does not show for the contact of another user of the project. The session as the contact ends when the owner deactivates or removes your user.
 
 ## Contacts in the API
 
@@ -1923,6 +1945,7 @@ Click **Deactivate** on the row of the user. A deactivated user keeps all their 
 - An open web session ends at the next request. A "Remember me" cookie stops working.
 - The API tokens of the user stop working. This includes the MCP server.
 - The sign-in link of the admin contact of the user returns 404 on the public site.
+- The sign-in links that the user made for customers stop working. A session that the user opened with **View site as contact** ends.
 
 A project keeps its public site, its iframes and its widget while one of its users is active. When every user of a project is deactivated, these stop too, and the widget gets 401.
 
@@ -2207,7 +2230,9 @@ The endpoint does not check an identity hash. The API token proves that the requ
 
 `200` with an empty JSON array (`[]`), if the request had no contact email.
 
-The link signs in the contact on the public site of the project. It stays valid for 24 hours. Make a new link for each page view. Do not store it.
+If the email belongs to another user of the project, `auth_url` is the address of the public board, with no sign-in. The app does not change the name, the email or the avatar of this contact.
+
+The link signs in the contact on the public site of the project. It stays valid for 24 hours, or until the owner deactivates or removes the user of the API token. Make a new link for each page view. Do not store it.
 
 Each call also counts a session for the contact, one a day at most.
 
@@ -3200,6 +3225,8 @@ The custom attributes must obey these limits, or the request returns `422` with 
 
 For an existing contact, the app merges the new custom attributes with the old ones.
 
+If the contact belongs to another user of the project, the app keeps its name, its email and its avatar.
+
 | Status | Meaning |
 |---|---|
 | `201` | The app created a contact. |
@@ -3261,6 +3288,8 @@ PATCH /contacts/{id}
 | `mrr` | number | |
 | `ltv` | number | |
 | `tags` | integer array | Tag IDs of the project. The list replaces all the tags. |
+
+If the contact belongs to another user of the project, a new name, email or avatar returns `422`.
 
 This endpoint does not change the custom attributes. To change them, use `POST /contacts` with the email of the contact.
 
@@ -6019,9 +6048,14 @@ The new password must obey the same rules as the web forms.
 After the change, the command:
 
 - ends all the "Remember me" logins of the user,
-- removes the web sessions of the user, if `SESSION_DRIVER` is `database`.
+- removes the web sessions of the user, if `SESSION_DRIVER` is `database`,
+- revokes all the API tokens of the user.
 
-With the `redis` session driver, the command cannot find the sessions of one user. An open web session stays open until it expires (`SESSION_LIFETIME`) or the user logs out.
+With the `redis` session driver, the command cannot find the sessions of one user. Each open web session ends at its next request, because the password changed.
+
+The API and the MCP server refuse the old tokens. Create a new token for each integration.
+
+The "forgot password" form revokes them too. A password change in the account settings keeps them.
 
 WARNING: The command shows a generated password in the terminal. Copy it at once, and clear the terminal history if other people can read it.
 

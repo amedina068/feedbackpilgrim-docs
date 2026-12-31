@@ -38,9 +38,14 @@ The new password must obey the same rules as the web forms.
 After the change, the command:
 
 - ends all the "Remember me" logins of the user,
-- removes the web sessions of the user, if `SESSION_DRIVER` is `database`.
+- removes the web sessions of the user, if `SESSION_DRIVER` is `database`,
+- revokes all the API tokens of the user.
 
-With the `redis` session driver, the command cannot find the sessions of one user. An open web session stays open until it expires (`SESSION_LIFETIME`) or the user logs out.
+With the `redis` session driver, the command cannot find the sessions of one user. Each open web session ends at its next request, because the password changed.
+
+The API and the MCP server refuse the old tokens. Create a new token for each integration.
+
+The "forgot password" form revokes them too. A password change in the account settings keeps them.
 
 WARNING: The command shows a generated password in the terminal. Copy it at once, and clear the terminal history if other people can read it.
 
