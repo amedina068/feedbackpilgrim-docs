@@ -4107,7 +4107,7 @@ Source: https://raw.githubusercontent.com/amedina068/feedbackpilgrim-docs/main/s
 
 Feedback Pilgrim has four server SDKs: JavaScript and TypeScript, PHP, Python and Ruby. Each SDK is a client for the REST API of one instance. Each SDK also makes the identity hash for the widget and verifies signed webhooks.
 
-All four SDKs are version 0.1.0. The changelog of each SDK says "Unreleased".
+The newest version is 0.2.0 for JavaScript and TypeScript, and 0.1.0 for PHP, Python and Ruby. Each version has a tag, for example `v0.2.0`.
 
 - The GitHub repository of each SDK is public. Install each SDK from its repository.
 - No SDK is on a package registry yet. Install each SDK from git, as [Install from git](#install-from-git) shows.
